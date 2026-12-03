@@ -106,6 +106,11 @@ if ( ! class_exists( 'Mo_Ldap_Local_Login' ) ) {
 
 			$this->mo_ldap_local_create_sync_table();
 
+			if ( version_compare( $version_in_db, '5.4.7', '<' ) ) {
+				$ldap_login_enabled = strcmp( (string) get_option( 'mo_ldap_local_enable_login' ), '1' ) === 0 ? 1 : 0;
+				update_option( 'mo_ldap_local_enable_unique_id_login', $ldap_login_enabled );
+			}
+
 			if ( version_compare( $version_in_db, MO_LDAP_LOCAL_VERSION ) !== 0 ) {
 				update_option( 'mo_ldap_local_current_plugin_version', MO_LDAP_LOCAL_VERSION );
 			}
@@ -128,7 +133,7 @@ if ( ! class_exists( 'Mo_Ldap_Local_Login' ) ) {
 		}
 
 		/**
-		 * Function mo_ldap_local_unique_id_login_notice : Warns admins on the plugin page until unique-ID user mapping is enabled.
+		 * Function mo_ldap_local_unique_id_login_notice : Warns admins on the plugin page when LDAP login is on but unique-ID user mapping is off.
 		 *
 		 * @return void
 		 */
@@ -136,7 +141,7 @@ if ( ! class_exists( 'Mo_Ldap_Local_Login' ) ) {
 			if ( ! isset( $_GET['page'] ) || strcasecmp( sanitize_text_field( wp_unslash( $_GET['page'] ) ), 'mo_ldap_local_login' ) !== 0 ) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Reading GET parameter to show the notice only on the plugin page, doesn't require nonce verification.
 				return;
 			}
-			if ( ! current_user_can( 'activate_plugins' ) || strcmp( (string) get_option( 'mo_ldap_local_enable_unique_id_login' ), '1' ) === 0 ) {
+			if ( ! current_user_can( 'activate_plugins' ) || strcmp( (string) get_option( 'mo_ldap_local_enable_login' ), '1' ) !== 0 || strcmp( (string) get_option( 'mo_ldap_local_enable_unique_id_login' ), '1' ) === 0 ) {
 				return;
 			}
 			$login_settings_url = admin_url( 'admin.php?page=mo_ldap_local_login&tab=default&subtab=login-settings' );

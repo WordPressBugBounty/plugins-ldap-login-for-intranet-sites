@@ -352,6 +352,7 @@ if ( ! class_exists( 'Mo_Ldap_Local_Save_Options_Handler' ) ) {
 					}
 
 					update_option( 'mo_ldap_local_enable_login', 0 );
+					update_option( 'mo_ldap_local_enable_unique_id_login', 0 );
 					update_option( 'mo_ldap_local_register_user', 0 );
 					update_option( 'mo_ldap_local_enable_role_mapping', 0 );
 					update_option( 'mo_ldap_local_keep_existing_user_roles', 0 );
@@ -696,6 +697,7 @@ if ( ! class_exists( 'Mo_Ldap_Local_Save_Options_Handler' ) ) {
 
 					update_option( 'mo_ldap_local_enable_login', $enable_ldap_login );
 					update_option( 'mo_ldap_local_enable_admin_wp_login', $enable_ldap_login );
+					update_option( 'mo_ldap_local_enable_unique_id_login', $enable_ldap_login );
 
 					if ( get_option( 'mo_ldap_local_enable_login' ) ) {
 						update_option( 'mo_ldap_local_message', 'Login through your LDAP credentials has been enabled. To verify the LDAP configuration, you can <a href="' . esc_url( wp_logout_url( get_permalink() ) ) . '">Logout</a> from WordPress and login again with your LDAP credentials.' );
@@ -729,6 +731,13 @@ if ( ! class_exists( 'Mo_Ldap_Local_Save_Options_Handler' ) ) {
 				} elseif ( strcmp( $post_option, 'mo_ldap_local_enable_unique_id_login' ) === 0 && check_admin_referer( 'mo_ldap_local_enable_unique_id_login' ) ) {
 
 					$enable_unique_id_login = ( isset( $_POST['mo_ldap_local_enable_unique_id_login'] ) && strcmp( sanitize_text_field( wp_unslash( $_POST['mo_ldap_local_enable_unique_id_login'] ) ), 1 ) === 0 ) ? 1 : 0;
+
+					if ( strcmp( (string) get_option( 'mo_ldap_local_enable_login' ), '1' ) !== 0 ) {
+						update_option( 'mo_ldap_local_enable_unique_id_login', 0 );
+						update_option( 'mo_ldap_local_message', 'Kindly Enable Login Using LDAP first to change the unique LDAP identifier mapping setting.' );
+						$this->utils->show_error_message();
+						return;
+					}
 
 					update_option( 'mo_ldap_local_enable_unique_id_login', $enable_unique_id_login );
 					if ( $enable_unique_id_login ) {
