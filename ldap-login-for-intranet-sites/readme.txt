@@ -3,9 +3,9 @@ Contributors: miniOrange
 Donate link: https://miniorange.com
 Tags: active directory, active directory integration, ldap, ldap authentication, authentication
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 5.6.0
-Stable tag: 5.4.7
+Stable tag: 5.4.8
 License: Expat
 License URI: https://plugins.miniorange.com/mit-license
 
@@ -287,6 +287,10 @@ Yes. Free users receive basic support. Premium plans include priority support an
 14. Add New LDAP Server
 
 == Changelog ==
+
+= 5.4.8 =
+* Added FAQ and "What is this?" link for the Unique LDAP identifier setting
+* Compatibility with WordPress 7.2
 
 = 5.4.7 =
 * Unique LDAP ID mapping Setting now follows LDAP login setting
@@ -893,6 +897,10 @@ Enhanced Troubleshooting
 * this is the first release.
 
 == Upgrade Notice ==
+
+= 5.4.8 =
+* Added FAQ and "What is this?" link for the Unique LDAP identifier setting
+* Compatibility with WordPress 7.2
 
 = 5.4.7 =
 * Unique LDAP ID mapping Setting now follows LDAP login setting

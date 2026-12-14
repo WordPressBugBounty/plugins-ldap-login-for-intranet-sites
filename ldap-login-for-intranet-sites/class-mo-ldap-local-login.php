@@ -145,6 +145,7 @@ if ( ! class_exists( 'Mo_Ldap_Local_Login' ) ) {
 				return;
 			}
 			$login_settings_url = admin_url( 'admin.php?page=mo_ldap_local_login&tab=default&subtab=login-settings' );
+			$faq_url            = admin_url( 'admin.php?page=mo_ldap_local_login&tab=faqs&faq=unique_id' );
 			?>
 			<div class="notice notice-warning">
 				<p>
@@ -152,6 +153,7 @@ if ( ! class_exists( 'Mo_Ldap_Local_Login' ) ) {
 					<?php echo esc_html__( 'Your LDAP login settings need a security update. Please enable the recommended setting in', 'ldap-login-for-intranet-sites' ); ?>
 					<a href="<?php echo esc_url( $login_settings_url ); ?>"><?php echo esc_html__( 'Login Settings', 'ldap-login-for-intranet-sites' ); ?></a>
 					<?php echo esc_html__( 'to improve account security.', 'ldap-login-for-intranet-sites' ); ?>
+					<a href="<?php echo esc_url( $faq_url ); ?>"><?php echo esc_html__( 'What is this?', 'ldap-login-for-intranet-sites' ); ?></a>
 				</p>
 			</div>
 			<?php

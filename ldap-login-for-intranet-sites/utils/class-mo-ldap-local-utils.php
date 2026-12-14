@@ -397,6 +397,12 @@ if ( ! class_exists( 'Mo_Ldap_Local_Utils' ) ) {
 				'How Role Mapping works if user belongs to multiple groups?<span class="mo_ldap_local_premium_faq">Premium</span>' => '<ul>
 						<li>Support for Advanced Role Mapping is present in the <a href="https://plugins.miniorange.com/wordpress-ldap-login-intranet-sites?utm_source=ldap%20intranet%20plugin&utm_medium=ldap%20free%20plugin&utm_campaign=ldap%20intranet%20free%20plugin" target="_blank" rel="noopener">Premium version</a> of the plugin.</li>
 					</ul>',
+				'What is "Map LDAP users to WordPress accounts using a unique LDAP identifier"? Will users be unable to log in if I turn it off?' => '<ul>
+						<li><strong>This setting is a security fix.</strong> It links each WordPress account to an immutable unique identifier of the LDAP user: <strong>objectGUID</strong> for Active Directory, <strong>entryUUID</strong> for OpenLDAP and <strong>ipaUniqueID</strong> for FreeIPA. On every login, the plugin checks that the identifier received from LDAP matches the one saved for the WordPress account, so a different LDAP user with the same username cannot log in to someone else\'s WordPress account.</li>
+						<li>The setting is turned on automatically when <strong>Login using LDAP</strong> is enabled. <strong>Turning it off is not recommended</strong>, because the protection above will no longer apply.</li>
+						<li><strong>Will users be unable to log in if it is turned off? No.</strong> Users can still log in with their LDAP credentials as before. Only the extra unique identifier check is skipped.</li>
+						<li>While the setting is on, an existing WordPress user\'s email must match the <strong>mail</strong> attribute in LDAP before the account is linked. If login fails with an error such as "Unique identifier was not received from LDAP", "Mail attribute is empty" or "This WordPress account is already linked to a different LDAP user", check that the service account can read the identifier and mail attributes, and that the user\'s LDAP email matches their WordPress email.</li>
+					</ul>',
 			);
 
 			return $faqs;

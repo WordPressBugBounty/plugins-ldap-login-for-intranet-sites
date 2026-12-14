@@ -23,7 +23,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		$mo_ldap_local_index = 1;
 		foreach ( $mo_ldap_local_faqs as $mo_ldap_local_question => $mo_ldap_local_answer ) {
 			?>
-			<div class="mo_ldap_local_faq_box" data-faq-id="<?php echo esc_attr( $mo_ldap_local_index ); ?>">
+			<?php $mo_ldap_local_faq_dom_id = ( false !== strpos( $mo_ldap_local_question, 'unique LDAP identifier' ) ) ? 'mo_ldap_local_faq_unique_id' : 'mo_ldap_local_faq_' . $mo_ldap_local_index; ?>
+			<div class="mo_ldap_local_faq_box" id="<?php echo esc_attr( $mo_ldap_local_faq_dom_id ); ?>" data-faq-id="<?php echo esc_attr( $mo_ldap_local_index ); ?>">
 				<div class="mo_ldap_local_horizontal_flex_container" style="justify-content: space-between;width: 100%;">
 					<div onclick="showFAQbox(this)"><?php echo wp_kses( $mo_ldap_local_question, $mo_ldap_local_faqs_allowed_tags ); ?></div>
 					<div class="mo_ldap_local_plus_icon" onclick="showFAQbox(this)">+</div>
@@ -40,3 +41,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 		?>
 	</div>
 </div>
+<?php
+if ( isset( $_GET['faq'] ) && 'unique_id' === sanitize_key( wp_unslash( $_GET['faq'] ) ) ) { //phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only used to auto-open an FAQ, no data is changed.
+	?>
+	<script>
+		document.addEventListener( 'DOMContentLoaded', function () {
+			var box = document.getElementById( 'mo_ldap_local_faq_unique_id' );
+			if ( ! box ) {
+				return;
+			}
+			var answer = box.getElementsByClassName( 'mo_ldap_answer_section' )[0];
+			var icon   = box.getElementsByClassName( 'mo_ldap_local_plus_icon' )[0];
+			if ( answer && ! answer.style.maxHeight ) {
+				answer.style.maxHeight = answer.scrollHeight + 'px';
+				if ( icon ) {
+					icon.innerHTML = '-';
+				}
+			}
+			box.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+		} );
+	</script>
+	<?php
+}
